@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Márcia Busetti | Consultoria de Beleza O Boticário & Natura - Santa Mariana, PR</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display para títulos elegantes e Inter para leitura limpa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        botanical: {
+                            50: '#F2F7F4',
+                            100: '#E0ECE5',
+                            600: '#1B5E3F',
+                            700: '#144930',
+                            800: '#0F3825',
+                            900: '#0A2619',
+                        },
+                        natura: {
+                            50: '#FDF5F0',
+                            100: '#FAE6DA',
+                            500: '#E86C2C',
+                            600: '#D45719',
+                            700: '#B04310',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C59B27',
+                            600: '#A67F1B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados suaves */
+        body {
+            background-color: #bba98e;
+            color: #006aff;
+        }
+        .hero-pattern {
+            background-image: radial-gradient(circle at 85% 20%, rgba(23, 141, 86, 0.08) 0%, transparent 45%),
+                              radial-gradient(circle at 15% 80%, rgba(232, 108, 44, 0.08) 0%, transparent 45%);
+        }
+        /* Barra de rolagem discreta */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ff9900;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-botanical-600 selection:text-white">
+
+    <!-- Topbar Informativa -->
+    <div class="bg-botanical-900 text-white text-xs sm:text-sm py-2 px-4 text-center">
+        <p class="flex items-center justify-center gap-2 flex-wrap">
+            <span><i class="fa-solid fa-location-dot text-gold-400 mr-1"></i> Atendimento em <strong>Santa Mariana - PR</strong></span>
+            <span class="hidden sm:inline text-white/40">|</span>
+            <span>Pronta-entrega e pedidos dos ciclos atuais O Boticário & Natura</span>
+        </p>
+    </div>
+
+    <!-- Cabeçalho (Navbar) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Identidade -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-botanical-700 to-botanical-900 flex items-center justify-center text-white font-serif text-xl font-bold shadow-md group-hover:scale-105 transition-transform">
+                        MB
+                    </div>
+                    <div>
+                        <span class="block font-serif text-lg sm:text-xl font-bold text-stone-900 leading-tight">Márcia Busetti</span>
+                        <span class="block text-[11px] sm:text-xs uppercase tracking-widest text-botanical-700 font-medium">Consultoria de Beleza</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-700">
+                    <a href="#inicio" class="hover:text-botanical-700 transition-colors">Início</a>
+                    <a href="#catalogo" class="hover:text-botanical-700 transition-colors">Catálogo</a>
+                    <a href="#marcas" class="hover:text-botanical-700 transition-colors">Marcas</a>
+                    <a href="#sobre" class="hover:text-botanical-700 transition-colors">Sobre</a>
+                    <a href="#contato" class="hover:text-botanical-700 transition-colors">Contato</a>
+                </nav>
+
+                <!-- Ações (Sacola + WhatsApp + Menu Mobile) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Botão da Sacola de Pedidos -->
+                    <button onclick="toggleCart()" class="relative p-2.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 transition-colors focus:outline-none focus:ring-2 focus:ring-botanical-600" aria-label="Abrir sacola de pedidos">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 bg-natura-500 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+
+                    <!-- Botão WhatsApp Header -->
+                    <a href="https://wa.me/5543996032401?text=Ol%C3%A1%20M%C3%A1rcia!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20ver%20os%20produtos%20dispon%C3%ADveis." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-full shadow-sm hover:shadow transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>WhatsApp</span>
+                    </a>
+
+                    <!-- Botão Menu Mobile -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-stone-700 hover:bg-stone-100 focus:outline-none" aria-label="Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-botanical-50 hover:text-botanical-700">Início</a>
+            <a href="#catalogo" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-botanical-50 hover:text-botanical-700">Catálogo de Produtos</a>
+            <a href="#marcas" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-botanical-50 hover:text-botanical-700">Marcas Trabalhadas</a>
+            <a href="#sobre" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-botanical-50 hover:text-botanical-700">Sobre Márcia Busetti</a>
+            <a href="#contato" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-botanical-50 hover:text-botanical-700">Contato & Localização</a>
+            <div class="pt-2">
+                <a href="https://wa.me/5543996032401?text=Ol%C3%A1%20M%C3%A1rcia!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-emerald-600 text-white font-semibold py-3 rounded-xl shadow">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Falar no WhatsApp (+55 43 9603-2401)</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção Hero (Destaque) -->
+    <section id="inicio" class="hero-pattern relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Texto Principal -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-stone-200 shadow-sm text-xs sm:text-sm font-medium text-stone-700">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Revendedora Autorizada em <strong>Santa Mariana, Paraná</strong></span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-[1.15]">
+                        As melhores fragrâncias e cuidados de <span class="text-botanical-700">O Boticário</span> e <span class="text-natura-500">Natura</span> perto de você.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Atendimento personalizado com <strong>Márcia Busetti</strong>. Produtos selecionados à pronta-entrega em Santa Mariana - PR ou encomendas diretas das revistas e ciclos atuais com condições especiais.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://wa.me/5543996032401?text=Ol%C3%A1%20M%C3%A1rcia!%20Gostaria%20de%20saber%20quais%20produtos%20voc%C3%AA%20tem%20%C3%A0%20pronta-entrega%20em%20Santa%20Mariana." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg shadow-emerald-600/20 hover:-translate-y-0.5 transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Pedir pelo WhatsApp</span>
+                        </a>
+                        <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-50 text-stone-800 border border-stone-300 font-semibold px-7 py-4 rounded-2xl shadow-sm transition-all">
+                            <span>Explorar Catálogo</span>
+                            <i class="fa-solid fa-arrow-down text-sm text-stone-500"></i>
+                        </a>
+                    </div>
+
+                    <!-- Selos de Confiança -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-stone-900">100%</p>
+                            <p class="text-xs text-stone-500">Produtos Originais</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-botanical-700">Entrega</p>
+                            <p class="text-xs text-stone-500">Em Santa Mariana - PR</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-natura-500">Presentes</p>
+                            <p class="text-xs text-stone-500">Embalagens Especiais</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Visual / Destaque -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-stone-100">
+                        <!-- Badge Dourado -->
+                        <div class="absolute -top-4 right-6 bg-gradient-to-r from-gold-500 to-gold-400 text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md">
+                            Consultoria Personalizada
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-botanical-50 via-cream to-natura-50 p-6 sm:p-8 text-center border border-stone-100">
+                            <div class="flex justify-center items-center gap-4 mb-5">
+                                <span class="px-3.5 py-1.5 rounded-xl bg-botanical-700 text-white text-xs font-bold tracking-wide shadow-sm">O BOTICÁRIO</span>
+                                <span class="text-stone-400 font-serif italic">&</span>
+                                <span class="px-3.5 py-1.5 rounded-xl bg-natura-500 text-white text-xs font-bold tracking-wide shadow-sm">NATURA</span>
+                            </div>
+
+                            <h2 class="font-serif text-2xl font-bold text-stone-900 mb-2">Precisa de um presente ou reposição?</h2>
+                            <p class="text-sm text-stone-600 mb-6">
+                                Monte sua sacola aqui no site ou me envie o nome do seu perfume ou hidratante favorito pelo WhatsApp!
+                            </p>
+
+                            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-100 flex items-center justify-between text-left mb-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-stone-500">WhatsApp Direto da Márcia</p>
+                                        <p class="font-bold text-stone-900 text-sm sm:text-base">+55 43 9603-2401</p>
+                                    </div>
+                                </div>
+                                <button onclick="copyPhoneNumber()" class="text-xs font-medium text-botanical-700 hover:text-botanical-900 bg-botanical-50 px-3 py-2 rounded-xl transition-colors" title="Copiar número">
+                                    <i class="fa-regular fa-copy mr-1"></i>Copiar
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-center gap-2 text-xs text-stone-500">
+                                <i class="fa-solid fa-location-dot text-natura-500"></i>
+                                <span>Santa Mariana, Paraná • Atendimento Ágil</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção das Marcas -->
+    <section id="marcas" class="py-12 bg-white border-y border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Portfólio Oficial</span>
+                <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Duas gigantes da perfumaria brasileira</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card O Boticário -->
+                <div onclick="filterByBrandFromCard('O Boticário')" class="cursor-pointer group rounded-3xl p-7 bg-botanical-50/70 hover:bg-botanical-50 border border-botanical-100 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-block px-4 py-1.5 rounded-full bg-botanical-700 text-white text-xs font-bold tracking-wider uppercase">O Boticário</span>
+                            <span class="w-10 h-10 rounded-full bg-white text-botanical-700 flex items-center justify-center shadow-sm group-hover:translate-x-1 transition-transform">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-stone-900 mb-2">Onde tem amor, tem beleza</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            Sucessos consagrados como <strong>Malbec, Lily, Floratta, Egeo, Liz e Cuide-se Bem</strong>. Perfumaria fina, maquiagem Make B. e kits presentáveis.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-botanical-200/60 flex items-center justify-between text-xs font-semibold text-botanical-800">
+                        <span>Ver produtos O Boticário</span>
+                        <span>Pronta-entrega & Encomenda</span>
+                    </div>
+                </div>
+
+                <!-- Card Natura -->
+                <div onclick="filterByBrandFromCard('Natura')" class="cursor-pointer group rounded-3xl p-7 bg-natura-50/70 hover:bg-natura-50 border border-natura-100 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-block px-4 py-1.5 rounded-full bg-natura-500 text-white text-xs font-bold tracking-wider uppercase">Natura</span>
+                            <span class="w-10 h-10 rounded-full bg-white text-natura-600 flex items-center justify-center shadow-sm group-hover:translate-x-1 transition-transform">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-stone-900 mb-2">Bem estar bem e natureza</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            Linhas icônicas como <strong>Essencial, Kaiak, Luna, Ekos Castanha, Tododia e Chronos</strong>. Hidratação profunda, perfumaria autoral e refis sustentáveis.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-natura-200/60 flex items-center justify-between text-xs font-semibold text-natura-700">
+                        <span>Ver produtos Natura</span>
+                        <span>Pronta-entrega & Encomenda</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Catálogo Interativo -->
+    <section id="catalogo" class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Cabeçalho do Catálogo -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-botanical-700">Vitrine da Consultora</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">Destaques do Catálogo</h2>
+                    <p class="text-sm text-stone-600 mt-2">Adicione itens à sua sacola ou peça diretamente pelo WhatsApp da Márcia.</p>
+                </div>
+
+                <!-- Barra de Busca -->
+                <div class="w-full md:w-80 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+                    <input type="text" id="search-input" oninput="renderProducts()" placeholder="Buscar perfume, creme, Malbec..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-stone-200 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-botanical-600 focus:border-transparent shadow-sm">
+                </div>
+            </div>
+
+            <!-- Filtros por Marca e Categoria -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-stone-200/80">
+                <!-- Filtro de Marca -->
+                <div class="flex flex-wrap items-center gap-2" id="brand-filters">
+                    <button onclick="setBrandFilter('Todos')" data-brand="Todos" class="brand-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-stone-900 text-white shadow-sm transition-all">
+                        Todos
+                    </button>
+                    <button onclick="setBrandFilter('O Boticário')" data-brand="O Boticário" class="brand-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-botanical-600 transition-all">
+                        O Boticário
+                    </button>
+                    <button onclick="setBrandFilter('Natura')" data-brand="Natura" class="brand-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-natura-500 transition-all">
+                        Natura
+                    </button>
+                </div>
+
+                <!-- Filtro de Categoria -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+                    <label for="category-select" class="text-xs font-medium text-stone-500 whitespace-nowrap">Categoria:</label>
+                    <select id="category-select" onchange="renderProducts()" class="bg-white border border-stone-200 text-stone-700 text-sm rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-botanical-600">
+                        <option value="Todas">Todas as categorias</option>
+                        <option value="Perfumaria">Perfumaria</option>
+                        <option value="Hidratantes">Hidratantes</option>
+                        <option value="Cuidados Diários">Cuidados Diários</option>
+                        <option value="Presentes">Presentes & Kits</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grade de Produtos -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Os cards de produtos serão inseridos dinamicamente via JavaScript -->
+            </div>
+
+            <!-- Estado Vazio (quando nenhum produto corresponde à busca) -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200/80">
+                <div class="w-16 h-16 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-stone-900">Nenhum produto encontrado</h3>
+                <p class="text-sm text-stone-500 max-w-md mx-auto mt-1 mb-5">
+                    Não encontramos esse item na vitrine rápida, mas a Márcia pode encomendar qualquer produto das revistas O Boticário ou Natura!
+                </p>
+                <a href="https://wa.me/5543996032401?text=Ol%C3%A1%20M%C3%A1rcia!%20Procurei%20um%20produto%20no%20site%20e%20gostaria%20de%20saber%20se%20voc%C3%AA%20consegue%20encomendar." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-6 py-3 rounded-full shadow">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Consultar disponibilidade no WhatsApp</span>
+                </a>
+            </div>
+
+            <!-- Banner Encomenda de Revista -->
+            <div class="mt-14 rounded-3xl bg-gradient-to-r from-botanical-900 via-botanical-800 to-stone-900 p-8 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+                <div class="space-y-2 text-center lg:text-left">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-gold-400 text-xs font-semibold uppercase tracking-wider">Ciclos Atuais</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold">Procurando algum item específico da revista?</h3>
+                    <p class="text-sm sm:text-base text-stone-300 max-w-2xl">
+                        Trabalho com todos os lançamentos, refis e promoções dos catálogos O Boticário e Natura. Chame no WhatsApp para receber a revista digital atualizada!
+                    </p>
+                </div>
+                <a href="https://wa.me/5543996032401?text=Ol%C3%A1%20M%C3%A1rcia!%20Pode%20me%20enviar%20as%20revistas%20digitais%20atuais%20de%20O%20Botic%C3%A1rio%20e%20Natura%3F" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap inline-flex items-center gap-2.5 bg-gold-500 hover:bg-gold-400 text-stone-950 font-bold px-7 py-4 rounded-2xl shadow-lg transition-all">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Pedir Revista Digital</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre a Consultora -->
+    <section id="sobre" class="py-16 sm:py-20 bg-white border-t border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Coluna Visual -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-gradient-to-br from-botanical-100 via-cream to-natura-100 p-8 sm:p-10 border border-stone-200/80 shadow-sm">
+                        <div class="w-24 h-24 rounded-full bg-botanical-800 text-white font-serif text-3xl font-bold flex items-center justify-center mx-auto mb-5 shadow-lg border-4 border-white">
+                            MB
+                        </div>
+                        <div class="text-center">
+                            <h3 class="font-serif text-2xl font-bold text-stone-900">Márcia Busetti</h3>
+                            <p class="text-sm font-medium text-botanical-700 mt-1">Consultora de Beleza Independente</p>
+                            <div class="inline-flex items-center gap-1.5 mt-3 px-3.5 py-1 rounded-full bg-white text-xs font-medium text-stone-600 shadow-sm">
+                                <i class="fa-solid fa-map-pin text-natura-500"></i>
+                                <span>Santa Mariana • Paraná</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 space-y-3 text-sm">
+                            <div class="flex items-center gap-3 bg-white/90 p-3.5 rounded-2xl">
+                                <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>
+                                <span class="text-stone-700">Atendimento próximo, humano e sem compromisso</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/90 p-3.5 rounded-2xl">
+                                <i class="fa-solid fa-truck-fast text-botanical-700 text-lg"></i>
+                                <span class="text-stone-700">Entrega rápida em Santa Mariana - PR</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/90 p-3.5 rounded-2xl">
+                                <i class="fa-solid fa-gift text-natura-500 text-lg"></i>
+                                <span class="text-stone-700">Montagem de cestas e kits para datas especiais</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Texto -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-natura-600">Sobre a Consultora</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 leading-tight">
+                        Cuidado e dedicação para ajudar você a escolher a fragrância ideal.
+                    </h2>
+                    <p class="text-stone-600 leading-relaxed">
+                        Olá! Sou <strong>Márcia Busetti</strong>, revendedora autorizada das marcas <strong>O Boticário</strong> e <strong>Natura</strong> em <strong>Santa Mariana, Paraná</strong>. Meu objetivo é levar até você os melhores produtos de perfumaria, hidratação e cuidados diários com toda a praticidade e confiança que você merece.
+                    </p>
+                    <p class="text-stone-600 leading-relaxed">
+                        Seja para renovar seu perfume favorito, garantir um refil econômico da linha Ekos ou Tododia, ou escolher um presente inesquecível de última hora, estou à disposição pelo WhatsApp para ajudar na escolha certa e combinar a entrega na cidade.
+                    </p>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <a href="https://wa.me/5543996032401?text=Ol%C3%A1%20M%C3%A1rcia!%20Gostaria%20de%20uma%20indica%C3%A7%C3%A3o%20de%20produto." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-botanical-700 hover:bg-botanical-800 text-white font-semibold px-6 py-3.5 rounded-2xl shadow transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Conversar com a Márcia</span>
+                        </a>
+                        <span class="text-sm font-medium text-stone-600">
+                            Telefone: <strong class="text-stone-900">+55 43 9603-2401</strong>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contato & Rodapé -->
+    <footer id="contato" class="bg-stone-900 text-stone-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-stone-800">
+                <!-- Coluna 1: Marca -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-botanical-700 text-white font-serif font-bold flex items-center justify-center">
+                            MB
+                        </div>
+                        <div>
+                            <span class="block font-serif text-lg font-bold text-white">Márcia Busetti</span>
+                            <span class="block text-xs text-stone-400">Consultoria de Beleza</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        Revendedora autorizada O Boticário e Natura. Pronta-entrega e pedidos sob encomenda com atendimento dedicado.
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Contato Direto -->
+                <div class="space-y-3">
+                    <h4 class="font-serif text-lg font-bold text-white">Atendimento & Pedidos</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <a href="https://wa.me/5543996032401" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-emerald-400 hover:text-emerald-300 font-medium transition-colors">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>+55 43 9603-2401</span>
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-2.5 text-stone-400">
+                            <i class="fa-solid fa-location-dot text-natura-500"></i>
+                            <span>Santa Mariana, Paraná - PR</span>
+                        </li>
+                        <li class="flex items-center gap-2.5 text-stone-400">
+                            <i class="fa-regular fa-clock text-gold-400"></i>
+                            <span>Atendimento via WhatsApp todos os dias</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Links Rápidos -->
+                <div class="space-y-3">
+                    <h4 class="font-serif text-lg font-bold text-white">Navegação</h4>
+                    <ul class="space-y-2 text-sm text-stone-400">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#catalogo" class="hover:text-white transition-colors">Catálogo de Produtos</a></li>
+                        <li><a href="#marcas" class="hover:text-white transition-colors">O Boticário & Natura</a></li>
+                        <li><a href="#sobre" class="hover:text-white transition-colors">Sobre Márcia Busetti</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Aviso Legal & Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 text-center sm:text-left">
+                <p>&copy; <span id="current-year"></span> Márcia Busetti - Consultoria de Beleza. Todos os direitos reservados.</p>
+                <p>Site de revendedora independente autorizada. O Boticário® e Natura® são marcas registradas de seus respectivos proprietários.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/5543996032401?text=Ol%C3%A1%20M%C3%A1rcia!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-30 flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-3.5 rounded-full shadow-xl shadow-emerald-900/30 hover:scale-105 transition-all" aria-label="Falar no WhatsApp">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-sm">Falar com Márcia</span>
+    </a>
+
+    <!-- Drawer Lateral da Sacola / Lista de Desejos -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-stone-900/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Cabeçalho da Sacola -->
+        <div class="p-6 border-b border-stone-200 flex items-center justify-between bg-cream">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-botanical-700 text-xl"></i>
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900">Sua Sacola de Pedido</h3>
+                    <p class="text-xs text-stone-500">Envie sua lista direto para a Márcia</p>
+                </div>
+            </div>
+            <button onclick="toggleCart()" class="p-2 rounded-full hover:bg-stone-200/70 text-stone-600 transition-colors" aria-label="Fechar sacola">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Itens da Sacola -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Itens inseridos dinamicamente -->
+        </div>
+
+        <!-- Rodapé da Sacola -->
+        <div class="p-6 border-t border-stone-200 bg-cream space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-stone-600">Total estimado:</span>
+                <span id="cart-total" class="font-serif text-2xl font-bold text-stone-900">R$ 0,00</span>
+            </div>
+            <p class="text-[11px] text-stone-500">
+                * Valores de referência. A Márcia confirmará a disponibilidade e promoções vigentes do ciclo no WhatsApp.
+            </p>
+            <button id="checkout-whatsapp-btn" onclick="sendCartToWhatsApp()" class="w-full flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-stone-300 disabled:cursor-not-allowed text-white font-bold py-4 rounded-2xl shadow-lg transition-all">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Enviar Pedido no WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-sm font-medium px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">Item adicionado à sacola!</span>
+    </div>
+
+    <!-- JavaScript da Aplicação -->
+    <script>
+        // Número oficial da Márcia Busetti
+        const WHATSAPP_NUMBER = '5543996032401';
+        const DISPLAY_PHONE = '+55 43 9603-2401';
+
+        // Catálogo de produtos reais populares (preços ilustrativos facilmente editáveis)
+        const products = [
+            {
+                id: 1,
+                name: 'Malbec Desodorante Colônia 100ml',
+                brand: 'O Boticário',
+                category: 'Perfumaria',
+                price: 199.90,
+                prontaEntrega: true,
+                description: 'Fragrância amadeirada marcante, inspirada no universo dos vinhos.',
+                icon: 'fa-spray-can-sparkles'
+            },
+            {
+                id: 2,
+                name: 'Lily Eau de Parfum 75ml',
+                brand: 'O Boticário',
+                category: 'Perfumaria',
+                price: 289.90,
+                prontaEntrega: true,
+                description: 'Floral sofisticado com óleo essencial da flor de Lírio por enfleurage.',
+                icon: 'fa-wine-bottle'
+            },
+            {
+                id: 3,
+                name: 'Essencial Oud Masculino 100ml',
+                brand: 'Natura',
+                category: 'Perfumaria',
+                price: 249.90,
+                prontaEntrega: true,
+                description: 'A imponência da madeira Oud combinada com copaíba e especiarias.',
+                icon: 'fa-spray-can-sparkles'
+            },
+            {
+                id: 4,
+                name: 'Polpa Hidratante para Mãos Ekos Castanha 75g',
+                brand: 'Natura',
+                category: 'Hidratantes',
+                price: 54.90,
+                prontaEntrega: true,
+                description: 'Nutrição imediata e prolongada para mãos e unhas com óleo de castanha.',
+                icon: 'fa-pump-soap'
+            },
+            {
+                id: 5,
+                name: 'Floratta Red Desodorante Colônia 75ml',
+                brand: 'O Boticário',
+                category: 'Perfumaria',
+                price: 149.90,
+                prontaEntrega: true,
+                description: 'Fragrância floriental frutal inspirada na flor da Maçã de Vermont.',
+                icon: 'fa-wine-bottle'
+            },
+            {
+                id: 6,
+                name: 'Kaiak Clássico Masculino 100ml',
+                brand: 'Natura',
+                category: 'Perfumaria',
+                price: 165.90,
+                prontaEntrega: true,
+                description: 'Frescor aromático aquoso vibrante para o dia a dia.',
+                icon: 'fa-spray-can-sparkles'
+            },
+            {
+                id: 7,
+                name: 'Creme Acetinado Hidratante Lily 250g',
+                brand: 'O Boticário',
+                category: 'Hidratantes',
+                price: 129.90,
+                prontaEntrega: false,
+                description: 'Textura única que forma um filme hidratante perfumado por até 48h.',
+                icon: 'fa-jar'
+            },
+            {
+                id: 8,
+                name: 'Creme Desodorante Nutritivo Tododia Ameixa e Flor de Baunilha 400ml',
+                brand: 'Natura',
+                category: 'Cuidados Diários',
+                price: 69.90,
+                prontaEntrega: true,
+                description: 'Nutrição prebiótica que se adapta ao que a sua pele precisa.',
+                icon: 'fa-pump-soap'
+            },
+            {
+                id: 9,
+                name: 'Kit Presente Cuide-se Bem Deleite',
+                brand: 'O Boticário',
+                category: 'Presentes',
+                price: 114.90,
+                prontaEntrega: true,
+                description: 'Combo especial com loção hidratante, body splash e caixa de presente.',
+                icon: 'fa-gift'
+            },
+            {
+                id: 10,
+                name: 'Caixa de Sabonetes em Barra Tododia Sortidos (5 un.)',
+                brand: 'Natura',
+                category: 'Cuidados Diários',
+                price: 34.90,
+                prontaEntrega: true,
+                description: 'Espuma cremosa e limpeza gentil que mantém a hidratação natural.',
+                icon: 'fa-soap'
+            },
+            {
+                id: 11,
+                name: 'Egeo Dolce Desodorante Colônia 90ml',
+                brand: 'O Boticário',
+                category: 'Perfumaria',
+                price: 144.90,
+                prontaEntrega: false,
+                description: 'Fragrância oriental gourmand doce e envolvente.',
+                icon: 'fa-wine-bottle'
+            },
+            {
+                id: 12,
+                name: 'Presente Natura Homem Clássico',
+                brand: 'Natura',
+                category: 'Presentes',
+                price: 189.90,
+                prontaEntrega: true,
+                description: 'Colônia 100ml + Balm Pós-Barba + Sacola exclusiva para presentear.',
+                icon: 'fa-gift'
+            }
+        ];
+
+        // Estado da aplicação
+        let currentBrandFilter = 'Todos';
+        let cart = [];
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            renderProducts();
+            updateCartUI();
+        });
+
+        // Formatar moeda BRL
+        function formatCurrency(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Alternar Menu Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Filtrar marca a partir dos cards da seção Marcas
+        function filterByBrandFromCard(brand) {
+            setBrandFilter(brand);
+            document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Definir filtro de marca ativo
+        function setBrandFilter(brand) {
+            currentBrandFilter = brand;
+            
+            // Atualiza estilos dos botões
+            document.querySelectorAll('.brand-btn').forEach(btn => {
+                const btnBrand = btn.getAttribute('data-brand');
+                btn.className = 'brand-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all ';
+                
+                if (btnBrand === brand) {
+                    if (brand === 'O Boticário') {
+                        btn.className += 'bg-botanical-700 text-white shadow-sm';
+                    } else if (brand === 'Natura') {
+                        btn.className += 'bg-natura-500 text-white shadow-sm';
+                    } else {
+                        btn.className += 'bg-stone-900 text-white shadow-sm';
+                    }
+                } else {
+                    btn.className += 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50';
+                }
+            });
+
+            renderProducts();
+        }
+
+        // Renderizar grade de produtos
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+            const categoryFilter = document.getElementById('category-select').value;
+
+            const filtered = products.filter(product => {
+                const matchesBrand = currentBrandFilter === 'Todos' || product.brand === currentBrandFilter;
+                const matchesCategory = categoryFilter === 'Todas' || product.category === categoryFilter;
+                const matchesSearch = product.name.toLowerCase().includes(searchQuery) ||
+                                      product.description.toLowerCase().includes(searchQuery) ||
+                                      product.brand.toLowerCase().includes(searchQuery);
+                return matchesBrand && matchesCategory && matchesSearch;
+            });
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(product => {
+                const isBoticario = product.brand === 'O Boticário';
+                const brandBadgeClass = isBoticario
+                    ? 'bg-botanical-50 text-botanical-800 border-botanical-200'
+                    : 'bg-natura-50 text-natura-700 border-natura-200';
+                const iconBgClass = isBoticario
+                    ? 'from-botanical-50 to-botanical-100/70 text-botanical-700'
+                    : 'from-natura-50 to-natura-100/70 text-natura-600';
+
+                // Mensagem direta para pedido individual no WhatsApp
+                const directMessage = encodeURIComponent(
+                    `Olá Márcia! Tudo bem? Vi no seu site e tenho interesse no produto:\n• *${product.name}* (${product.brand}) - ${formatCurrency(product.price)}\nEstá disponível em Santa Mariana?`
+                );
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${directMessage}`;
+
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-3xl border border-stone-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group';
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Área Visual / Ilustrativa do Produto -->
+                        <div class="relative h-44 bg-gradient-to-br ${iconBgClass} flex items-center justify-center p-6">
+                            <!-- Selo da Marca -->
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold border ${brandBadgeClass}">
+                                ${product.brand}
+                            </span>
+
+                            <!-- Selo Pronta-Entrega -->
+                            ${product.prontaEntrega
+                                ? `<span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-600 text-white shadow-xs">Pronta-entrega</span>`
+                                : `<span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-stone-700 text-white shadow-xs">Sob encomenda</span>`
+                            }
+
+                            <div class="w-16 h-16 rounded-2xl bg-white/90 shadow-sm flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid ${product.icon}"></i>
+                            </div>
+                        </div>
+
+                        <!-- Informações do Produto -->
+                        <div class="p-5">
+                            <span class="text-[11px] font-medium uppercase tracking-wider text-stone-400">${product.category}</span>
+                            <h3 class="font-serif text-lg font-bold text-stone-900 mt-0.5 leading-snug line-clamp-2">${product.name}</h3>
+                            <p class="text-xs text-stone-500 mt-2 line-clamp-2 leading-relaxed">${product.description}</p>
+                        </div>
+                    </div>
+
+                    <!-- Preço e Botões de Ação -->
+                    <div class="px-5 pb-5 pt-2">
+                        <div class="mb-4">
+                            <span class="block text-[11px] text-stone-400">Valor de referência</span>
+                            <span class="font-serif text-xl font-bold text-stone-900">${formatCurrency(product.price)}</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-3 px-3 rounded-xl shadow-xs transition-colors">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>Pedir no WhatsApp</span>
+                            </a>
+                            <button onclick="addToCart(${product.id})" class="p-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 transition-colors" title="Adicionar à sacola de pedido" aria-label="Adicionar à sacola">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Adicionar item à sacola
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${product.name}" adicionado à sacola!`);
+        }
+
+        // Alterar quantidade na sacola
+        function updateItemQty(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Atualizar interface da sacola
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const itemsContainer = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-whatsapp-btn');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalCount;
+            totalEl.textContent = formatCurrency(totalPrice);
+
+            if (cart.length === 0) {
+                checkoutBtn.disabled = true;
+                itemsContainer.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center mx-auto text-2xl">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-stone-800">Sua sacola está vazia</h4>
+                        <p class="text-xs text-stone-500 max-w-xs mx-auto">
+                            Clique no ícone de sacola nos produtos do catálogo para montar uma lista e enviar tudo junto para a Márcia.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            itemsContainer.innerHTML = '';
+
+            cart.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-stone-50 border border-stone-200/70';
+                row.innerHTML = `
+                    <div class="flex-1 min-w-0">
+                        <span class="text-[10px] font-bold uppercase tracking-wider ${item.brand === 'O Boticário' ? 'text-botanical-700' : 'text-natura-600'}">${item.brand}</span>
+                        <h4 class="text-sm font-semibold text-stone-900 truncate">${item.name}</h4>
+                        <p class="text-xs font-bold text-stone-700 mt-0.5">${formatCurrency(item.price * item.qty)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white border border-stone-200 rounded-xl p-1">
+                        <button onclick="updateItemQty(${item.id}, -1)" class="w-7 h-7 rounded-lg hover:bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-bold" aria-label="Diminuir quantidade">-</button>
+                        <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                        <button onclick="updateItemQty(${item.id}, 1)" class="w-7 h-7 rounded-lg hover:bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-bold" aria-label="Aumentar quantidade">+</button>
+                    </div>
+                `;
+                itemsContainer.appendChild(row);
+            });
+        }
+
+        // Abrir/Fechar Drawer da Sacola
+        function toggleCart() {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // Enviar pedido completo da sacola para o WhatsApp da Márcia
+        function sendCartToWhatsApp() {
+            if (cart.length === 0) return;
+
+            let message = `Olá *Márcia Busetti*! Tudo bem?\nGostaria de fazer o seguinte pedido pelo seu site (entrega em *Santa Mariana - PR*):\n\n`;
+
+            let total = 0;
+            cart.forEach((item, idx) => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                message += `${idx + 1}. *${item.qty}x ${item.name}* (${item.brand}) - ${formatCurrency(subtotal)}\n`;
+            });
+
+            message += `\n*Total estimado:* ${formatCurrency(total)}\n\nPode me confirmar a disponibilidade e formas de pagamento?`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Copiar telefone da Márcia com fallback seguro
+        function copyPhoneNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = DISPLAY_PHONE;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Número +55 43 9603-2401 copiado!');
+            } catch (err) {
+                showToast('WhatsApp: +55 43 9603-2401');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Exibir notificação Toast
+        let toastTimeout;
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = text;
+
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(toastTimeout);
